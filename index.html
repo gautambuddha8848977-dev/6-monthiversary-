@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6 Monthiversary Gift 💜</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  background:#F2E9FF;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Poppins',sans-serif;
+  color:#4A3A5A;
+  overflow:hidden;
+}
+
+.container{
+  text-align:center;
+  max-width:700px;
+  padding:40px;
+}
+
+h1,h2{
+  font-family:'Playfair Display',serif;
+  color:#6B4C9A;
+}
+
+button{
+  padding:16px 40px;
+  font-size:18px;
+  border-radius:40px;
+  border:none;
+  cursor:pointer;
+  margin:12px;
+}
+
+.yes{
+  background:#CDB4F6;
+  color:#3E2A5C;
+}
+
+.no{
+  background:#E6DAFF;
+  color:#8A7CA6;
+}
+
+/* hidden sections */
+#bouquetSection{
+  display:none;
+}
+
+/* bouquet */
+.flowers{
+  display:flex;
+  justify-content:center;
+  margin:30px 0;
+}
+
+.flower{
+  width:55px;
+  height:55px;
+  background:#C8A2F0;
+  border-radius:50%;
+  margin:0 10px;
+  position:relative;
+}
+
+.flower::before,
+.flower::after{
+  content:"";
+  position:absolute;
+  width:55px;
+  height:55px;
+  background:#D8B7FF;
+  border-radius:50%;
+}
+
+.flower::before{ left:-25px; }
+.flower::after{ right:-25px; }
+
+/* floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  width:14px;
+  height:14px;
+  background:#CDB4F6;
+  transform:rotate(45deg);
+  animation:rise 7s linear infinite;
+  opacity:.5;
+}
+
+.heart::before,
+.heart::after{
+  content:"";
+  width:14px;
+  height:14px;
+  background:#CDB4F6;
+  border-radius:50%;
+  position:absolute;
+}
+
+.heart::before{ top:-7px; }
+.heart::after{ left:-7px; }
+
+@keyframes rise{
+  to{
+    transform:translateY(-120vh) rotate(45deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- START SCREEN -->
+<div class="container" id="start">
+  <h1>6 Monthiversary Gift for You 💜</h1>
+  <h2>Would you like your gift?</h2>
+
+  <button class="yes" id="yesBtn">Yesss 💜</button>
+  <button class="no">No</button>
+</div>
+
+<!-- BOUQUET SCREEN -->
+<div class="container" id="bouquetSection">
+  <h1>Happy 6 Monthiversary, My Love 🪻</h1>
+
+  <div class="flowers">
+    <div class="flower"></div>
+    <div class="flower"></div>
+    <div class="flower"></div>
+  </div>
+
+  <p style="line-height:1.9;font-size:18px;">
+    I loveee youuu soo muchhh, my wifeeee 💜<br><br>
+    These six months with you have been the most beautiful part of my life.
+    You are my calm, my happiness, my safest place, and my forever.
+    I promise to love you more with every day that passes.
+    Always you. Always us. Always forever. 🪻
+  </p>
+</div>
+
+<!-- AUDIO (simple & safe) -->
+<audio id="song" src="https://archive.org/download/ElvisPresleyCantHelpFallingInLove/Elvis%20Presley%20-%20Cant%20Help%20Falling%20In%20Love.mp3"></audio>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const start = document.getElementById("start");
+const bouquet = document.getElementById("bouquetSection");
+const song = document.getElementById("song");
+
+yesBtn.onclick = () => {
+  start.style.display = "none";
+  bouquet.style.display = "block";
+  song.play();
+  hearts();
+};
+
+function hearts(){
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+  },400);
+}
+</script>
+
+</body>
+</html>
